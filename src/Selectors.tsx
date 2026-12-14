@@ -3,22 +3,27 @@ import { FONTS, THEMES, type ColorTheme, type FontOption } from "./constants";
 export function ThemeSelector({
   currentTheme,
   onSelect,
+  compact = false,
 }: {
   currentTheme: ColorTheme;
   onSelect: (t: ColorTheme) => void;
+  compact?: boolean;
 }) {
+  const dotSize = compact ? 15 : 20;
+
   return (
     <aside
+      onClick={(e) => e.stopPropagation()}
       style={{
-        position: "fixed",
-        left: "24px",
+        position: "absolute",
+        left: compact ? "10px" : "24px",
         top: "50%",
         transform: "translateY(-50%)",
         zIndex: 10,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        gap: "14px",
+        gap: compact ? "9px" : "14px",
       }}
     >
       {THEMES.map((t) => {
@@ -29,8 +34,8 @@ export function ThemeSelector({
             onClick={() => onSelect(t)}
             title={t.name}
             style={{
-              width: "20px",
-              height: "20px",
+              width: `${dotSize}px`,
+              height: `${dotSize}px`,
               borderRadius: "50%",
               backgroundColor: t.dot,
               border: isSelected
@@ -54,22 +59,30 @@ export function FontSelector({
   currentFont,
   textColor,
   onSelect,
+  compact = false,
+  twoColumns = false,
 }: {
   currentFont: FontOption;
   textColor: string;
   onSelect: (f: FontOption) => void;
+  compact?: boolean;
+  twoColumns?: boolean;
 }) {
+  const btnSize = compact ? 32 : 46;
+
   return (
     <aside
+      onClick={(e) => e.stopPropagation()}
       style={{
-        position: "fixed",
-        right: "24px",
+        position: "absolute",
+        right: compact ? "10px" : "24px",
         top: "50%",
         transform: "translateY(-50%)",
         zIndex: 10,
-        display: "flex",
-        flexDirection: "column",
-        gap: "12px",
+        display: twoColumns ? "grid" : "flex",
+        gridTemplateColumns: twoColumns ? "repeat(2, auto)" : undefined,
+        flexDirection: twoColumns ? undefined : "column",
+        gap: compact ? "6px" : "12px",
       }}
     >
       {FONTS.map((item) => {
@@ -80,9 +93,9 @@ export function FontSelector({
             onClick={() => onSelect(item)}
             title={item.name}
             style={{
-              width: "46px",
-              height: "46px",
-              borderRadius: "12px",
+              width: `${btnSize}px`,
+              height: `${btnSize}px`,
+              borderRadius: compact ? "9px" : "12px",
               border: isSelected
                 ? `2px solid ${textColor}`
                 : `1px solid ${textColor}26`,
@@ -94,10 +107,11 @@ export function FontSelector({
               cursor: "pointer",
               fontFamily: item.family,
               fontWeight: item.weight,
-              fontSize: "19px",
+              fontSize: compact ? "14px" : "19px",
               lineHeight: 1,
               opacity: isSelected ? 1 : 0.35,
               transition: "all 0.15s ease",
+              padding: 0,
             }}
           >
             Aa

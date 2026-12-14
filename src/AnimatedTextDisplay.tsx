@@ -2,9 +2,13 @@ import { useEffect, useState } from "react";
 
 interface AnimatedTextDisplayProps {
   text: string;
+  placeholder?: string;
 }
 
-export function AnimatedTextDisplay({ text }: AnimatedTextDisplayProps) {
+export function AnimatedTextDisplay({
+  text,
+  placeholder = "TYPE...",
+}: AnimatedTextDisplayProps) {
   const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
@@ -47,7 +51,7 @@ export function AnimatedTextDisplay({ text }: AnimatedTextDisplayProps) {
     }
   }, []);
 
-  const displayText = text || "TYPE...";
+  const displayText = text || placeholder;
   // Split on whitespace boundaries while preserving whitespace sequences exactly
   const tokens = displayText.match(/\S+|\s+/g) || [];
 

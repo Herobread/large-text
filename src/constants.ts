@@ -19,7 +19,12 @@ export const STORAGE_KEYS = {
   TEXT: "app_text",
   FONT_ID: "app_font_id",
   THEME_ID: "app_theme_id",
+  NICKNAME: "app_nickname",
 } as const;
+
+export const DEFAULT_WS_ORIGIN =
+  (import.meta.env.VITE_WS_URL as string | undefined) ||
+  "wss://large-text-rooms.boyaregor1.workers.dev";
 
 export const MAX_FONT_SIZE = 64;
 
