@@ -22,16 +22,18 @@ function getGridPlacement(
     return { gridStyle: {}, borderStyle: {} };
   }
 
+  // On phones, stack all panes full-width so text stays wide and readable
+  if (isNarrow) {
+    return {
+      gridStyle: {
+        gridColumn: "1",
+        gridRow: String(index + 1),
+      },
+      borderStyle: index < total - 1 ? { borderBottom: border } : {},
+    };
+  }
+
   if (total === 2) {
-    if (isNarrow) {
-      return {
-        gridStyle: {
-          gridColumn: "1",
-          gridRow: index === 0 ? "1" : "2",
-        },
-        borderStyle: index === 0 ? { borderBottom: border } : {},
-      };
-    }
     return {
       gridStyle: {
         gridColumn: index === 0 ? "1" : "2",
@@ -42,25 +44,6 @@ function getGridPlacement(
   }
 
   if (total === 3) {
-    if (isNarrow) {
-      if (index === 0) {
-        return {
-          gridStyle: { gridColumn: "1 / 3", gridRow: "1" },
-          borderStyle: { borderBottom: border },
-        };
-      }
-      if (index === 1) {
-        return {
-          gridStyle: { gridColumn: "1", gridRow: "2" },
-          borderStyle: { borderRight: border },
-        };
-      }
-      return {
-        gridStyle: { gridColumn: "2", gridRow: "2" },
-        borderStyle: {},
-      };
-    }
-
     if (index === 0) {
       return {
         gridStyle: { gridColumn: "1", gridRow: "1 / 3" },
@@ -199,10 +182,20 @@ export default function App() {
     if (totalPanes <= 1) {
       return { gridTemplateColumns: "1fr", gridTemplateRows: "1fr" };
     }
+    if (isNarrow) {
+      if (totalPanes === 2) {
+        return { gridTemplateColumns: "1fr", gridTemplateRows: "1.15fr 1fr" };
+      }
+      if (totalPanes === 3) {
+        return { gridTemplateColumns: "1fr", gridTemplateRows: "1.35fr 1fr 1fr" };
+      }
+      return {
+        gridTemplateColumns: "1fr",
+        gridTemplateRows: "1.4fr 1fr 1fr 1fr",
+      };
+    }
     if (totalPanes === 2) {
-      return isNarrow
-        ? { gridTemplateColumns: "1fr", gridTemplateRows: "1fr 1fr" }
-        : { gridTemplateColumns: "1fr 1fr", gridTemplateRows: "1fr" };
+      return { gridTemplateColumns: "1fr 1fr", gridTemplateRows: "1fr" };
     }
     return { gridTemplateColumns: "1fr 1fr", gridTemplateRows: "1fr 1fr" };
   }, [isNarrow, totalPanes]);
@@ -221,7 +214,7 @@ export default function App() {
       style={{
         position: "relative",
         width: "100vw",
-        height: "100vh",
+        height: "100dvh",
         backgroundColor: theme.bg,
         overflow: "hidden",
       }}

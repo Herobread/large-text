@@ -64,6 +64,7 @@ export interface ReactionsProps {
   theme: ColorTheme;
   showBar?: boolean;
   compact?: boolean;
+  phoneDock?: boolean;
   disableShortcuts?: boolean;
   onReact?: (index: number) => void;
   incomingReaction?: { seq: number; index: number } | null;
@@ -73,6 +74,7 @@ export function Reactions({
   theme,
   showBar = true,
   compact = false,
+  phoneDock = false,
   disableShortcuts = false,
   onReact,
   incomingReaction,
@@ -342,7 +344,7 @@ export function Reactions({
     };
   }, []);
 
-  const btnSize = compact ? 36 : 46;
+  const btnSize = phoneDock ? 32 : compact ? 36 : 46;
 
   return (
     <>
@@ -359,17 +361,19 @@ export function Reactions({
 
       {showBar && (
         <aside
+          className={phoneDock ? "no-scrollbar" : undefined}
           onClick={(e) => e.stopPropagation()}
           style={
             {
               position: "absolute",
-              bottom: compact ? "12px" : "24px",
+              bottom: phoneDock ? "10px" : compact ? "12px" : "24px",
               left: "50%",
               transform: "translateX(-50%)",
               display: "flex",
-              gap: compact ? "6px" : "12px",
+              gap: phoneDock ? "4px" : compact ? "6px" : "12px",
               zIndex: 20,
-              maxWidth: "calc(100% - 24px)",
+              maxWidth: phoneDock ? "calc(100% - 104px)" : "calc(100% - 24px)",
+              overflowX: phoneDock ? "auto" : "visible",
               "--reaction-hover-bg": `${theme.text}18`,
             } as React.CSSProperties
           }
@@ -424,7 +428,8 @@ export function Reactions({
                 position: "relative",
                 width: `${btnSize}px`,
                 height: `${btnSize}px`,
-                borderRadius: compact ? "10px" : "12px",
+                flexShrink: 0,
+                borderRadius: phoneDock || compact ? "9px" : "12px",
                 border: `1px solid ${theme.text}26`,
                 backgroundColor: "transparent",
                 color: theme.text,
@@ -432,7 +437,7 @@ export function Reactions({
                 alignItems: "center",
                 justifyContent: "center",
                 cursor: "pointer",
-                fontSize: compact ? "18px" : "22px",
+                fontSize: phoneDock ? "17px" : compact ? "18px" : "22px",
                 userSelect: "none",
                 padding: 0,
               }}

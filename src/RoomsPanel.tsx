@@ -109,8 +109,8 @@ export function RoomsPanel({
         title="Open live rooms panel"
         style={{
           position: "fixed",
-          top: "16px",
-          right: "20px",
+          top: "12px",
+          right: "14px",
           zIndex: 75,
           display: "inline-flex",
           alignItems: "center",
@@ -314,7 +314,7 @@ export function RoomsPanel({
                 border: `1px solid ${theme.text}26`,
                 backgroundColor: `${theme.text}0a`,
                 color: theme.text,
-                fontSize: "14px",
+                fontSize: "16px",
                 outline: "none",
               }}
             />
@@ -525,7 +525,7 @@ export function RoomsPanel({
                   border: `1px solid ${theme.text}26`,
                   backgroundColor: `${theme.text}0a`,
                   color: theme.text,
-                  fontSize: "13px",
+                  fontSize: "16px",
                   outline: "none",
                 }}
               />
@@ -652,7 +652,7 @@ export function RoomsPanel({
                       border: `1px solid ${theme.text}26`,
                       backgroundColor: `${theme.text}0a`,
                       color: theme.text,
-                      fontSize: "13px",
+                      fontSize: "16px",
                       outline: "none",
                     }}
                   />

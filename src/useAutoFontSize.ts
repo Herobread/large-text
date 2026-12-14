@@ -8,6 +8,7 @@ export interface StageInsets {
   right: number;
   compact: boolean;
   twoColFonts: boolean;
+  phoneDock: boolean;
 }
 
 export function getStageInsets(
@@ -15,7 +16,21 @@ export function getStageInsets(
   height: number,
   hasControls: boolean,
 ): StageInsets {
+  const isPhone = width < 680;
+
   if (!hasControls) {
+    if (isPhone) {
+      return {
+        top: Math.min(42, Math.max(32, Math.round(height * 0.16))),
+        bottom: Math.min(20, Math.max(10, Math.round(height * 0.06))),
+        left: 16,
+        right: 16,
+        compact: true,
+        twoColFonts: false,
+        phoneDock: false,
+      };
+    }
+
     return {
       top: Math.min(56, Math.max(40, Math.round(height * 0.12))),
       bottom: Math.min(48, Math.max(20, Math.round(height * 0.08))),
@@ -23,10 +38,24 @@ export function getStageInsets(
       right: Math.min(48, Math.max(20, Math.round(width * 0.08))),
       compact: width < 680 || height < 560,
       twoColFonts: false,
+      phoneDock: false,
     };
   }
 
-  const compact = width < 680 || height < 560;
+  const phoneDock = isPhone || height < 360;
+  if (phoneDock) {
+    return {
+      top: 46,
+      bottom: 52,
+      left: 16,
+      right: 16,
+      compact: true,
+      twoColFonts: false,
+      phoneDock: true,
+    };
+  }
+
+  const compact = height < 560;
   if (!compact) {
     return {
       top: 64,
@@ -35,6 +64,7 @@ export function getStageInsets(
       right: 84,
       compact: false,
       twoColFonts: false,
+      phoneDock: false,
     };
   }
 
@@ -46,6 +76,7 @@ export function getStageInsets(
     right: twoColFonts ? 84 : 56,
     compact: true,
     twoColFonts,
+    phoneDock: false,
   };
 }
 

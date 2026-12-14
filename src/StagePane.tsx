@@ -275,9 +275,13 @@ export function StagePane({
       }
 
       const popupHeight = 240;
+      const popoverWidth = Math.min(280, window.innerWidth - 24);
       const placeAbove = rect.top - popupHeight - 16 > 10;
       const y = placeAbove ? rect.top - 8 : rect.bottom + 8;
-      const x = Math.max(16, Math.min(window.innerWidth - 300, rect.left - 8));
+      const x = Math.max(
+        12,
+        Math.min(window.innerWidth - popoverWidth - 12, rect.left - 8),
+      );
 
       setEmojiPopoverPosition({ x, y, placeAbove });
     },
@@ -746,8 +750,8 @@ export function StagePane({
         <div
           style={{
             position: "absolute",
-            top: insets.compact ? "10px" : "16px",
-            left: insets.compact ? "10px" : "20px",
+            top: insets.compact ? "12px" : "16px",
+            left: insets.compact ? "12px" : "20px",
             zIndex: 15,
             display: "inline-flex",
             alignItems: "center",
@@ -764,7 +768,7 @@ export function StagePane({
             color: theme.text,
             opacity: 0.78,
             pointerEvents: "none",
-            maxWidth: "calc(100% - 140px)",
+            maxWidth: isLocal ? "calc(100% - 175px)" : "calc(100% - 24px)",
             whiteSpace: "nowrap",
             overflow: "hidden",
             textOverflow: "ellipsis",
@@ -795,6 +799,7 @@ export function StagePane({
         <ThemeSelector
           currentTheme={theme}
           compact={insets.compact}
+          docked={insets.phoneDock}
           onSelect={(t) => {
             onThemeChange(t);
             textRef.current?.focus();
@@ -806,8 +811,10 @@ export function StagePane({
         <FontSelector
           currentFont={font}
           textColor={theme.text}
+          bgColor={theme.bg}
           compact={insets.compact}
           twoColumns={insets.twoColFonts}
+          docked={insets.phoneDock}
           onSelect={(f) => {
             onFontChange(f);
             textRef.current?.focus();
@@ -819,6 +826,7 @@ export function StagePane({
         theme={theme}
         showBar={isLocal}
         compact={insets.compact}
+        phoneDock={insets.phoneDock}
         disableShortcuts={disableGlobalShortcuts}
         onReact={onReaction}
         incomingReaction={incomingReaction}

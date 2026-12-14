@@ -34,7 +34,7 @@ export const EmojiAutocomplete: React.FC<EmojiAutocompleteProps> = ({
           : "translateY(0)",
         transform: position.placeAbove ? "translateY(-100%)" : "translateY(0)",
         zIndex: 100,
-        width: "280px",
+        width: "min(280px, calc(100vw - 24px))",
         maxHeight: "310px",
         backgroundColor: `${theme.bg}ee`,
         backdropFilter: "blur(20px)",
